@@ -16,3 +16,6 @@
 /locations/san-tan-valley/house-cleaning   /locations/san-tan-valley/  301
 /locations/mesa/  /locations/mesa/airbnb-cleaning/  301
 /locations/mesa   /locations/mesa/airbnb-cleaning/  301
+# Vrbo page folded into the Airbnb page (Nov 27 2026): it was never indexed and competed with it.
+/services/vrbo-cleaning/  /services/airbnb-turnover-cleaning/  301
+/services/vrbo-cleaning   /services/airbnb-turnover-cleaning/  301
