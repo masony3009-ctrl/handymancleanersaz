@@ -168,6 +168,12 @@ footer a,
   font-weight: 800;
 }
 
+/* The hero Text button is inline-flex, which drops the leading space inside
+   .hero-num, so "Text" ran into the number on desktop. */
+.hero-num {
+  margin-left: 0.35em;
+}
+
 .nav-toggle {
   display: none;
   width: 44px;
