@@ -1830,6 +1830,17 @@ footer {
     width: 100%;
   }
 
+  /* Text and Call share one row under the main button; the number lives in
+     the sticky bar and footer, so the short labels are enough here. */
+  .hero-actions .hero-text,
+  .hero-actions .hero-call {
+    width: calc(50% - 6px);
+  }
+
+  .hero-num {
+    display: none;
+  }
+
   .service-grid,
   .badge-grid,
   fieldset,
@@ -1847,8 +1858,7 @@ footer {
     bottom: 12px;
     left: 12px;
     z-index: 30;
-    display: grid;
-    grid-template-columns: 0.75fr 1.25fr;
+    display: flex;
     gap: 8px;
     padding: 8px;
     background: rgba(255, 255, 255, 0.96);
@@ -1857,22 +1867,32 @@ footer {
     box-shadow: var(--shadow);
   }
 
+  /* Call | Text | main ask. Until Dec 2026 phones had no tap-to-call above
+     the footer (header number hidden, "Text or Call" opened texting). */
   .mobile-sticky a {
     display: inline-flex;
+    flex: 0 0 auto;
     min-height: 44px;
     align-items: center;
     justify-content: center;
+    padding: 0 16px;
     color: #ffffff;
     background: var(--teal);
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
     text-decoration: none;
+    white-space: nowrap;
   }
 
-  .mobile-sticky a:first-child {
+  .mobile-sticky a:last-child {
+    flex: 1 1 auto;
+    padding: 0 10px;
+  }
+
+  .mobile-sticky a:not(:last-child) {
     color: var(--teal-dark);
     background: var(--light);
     border: 1px solid var(--line);
@@ -3451,11 +3471,33 @@ button.button[disabled] {
     gap: 20px;
   }
 
-  /* Phones: keep the tap buttons near the top of the band. The proof points
-     stay, as a compact two-column block, since the band's job is to show
-     reliability right beside the ask. */
+  /* Phones: heading, then the tap buttons, then the supporting copy. Before
+     Dec 2026 the paragraph and proof list sat between the heading and the
+     chips, so "Get My Price" landed half a screen above the first button. */
+  .qp-inner {
+    gap: 14px;
+  }
+
+  .qp-copy {
+    display: contents;
+  }
+
+  .qp-card {
+    order: 1;
+  }
+
   .qp-copy > p {
+    order: 2;
     font-size: 15px;
+  }
+
+  .qp-copy > p.kicker {
+    order: 0;
+  }
+
+  .qp-proof {
+    order: 3;
+    margin: 0;
   }
 
   .qp-proof {

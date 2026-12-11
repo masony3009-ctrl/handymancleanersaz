@@ -55,8 +55,8 @@
   };
   document.head.appendChild(s);
 
-  function cap(event, props) {
-    if (window.posthog && window.posthog.capture) window.posthog.capture(event, props || {});
+  function cap(event, props, opts) {
+    if (window.posthog && window.posthog.capture) window.posthog.capture(event, props || {}, opts);
   }
 
   function page() { return location.pathname; }
@@ -198,14 +198,23 @@
 
     // Abandonment: the single most useful signal on a form this long.
     // Reports which field they were last in, not what they typed.
-    window.addEventListener("pagehide", function () {
-      if (!started) return;
+    // It never fired once Oct-Dec 2026 (3 starts went unsent): a normal
+    // queued capture dies with the page. sendBeacon survives unload, and
+    // phones often only fire visibilitychange when the visitor swipes away.
+    var abandonSent = false;
+    function abandon() {
+      if (!started || abandonSent) return;
       if (form.dataset.submitted === "1") return;
+      abandonSent = true;
       cap("form_abandon", {
         page: page(),
         last_field: lastField,
         fields_filled: Object.keys(touched).length
-      });
+      }, { transport: "sendBeacon" });
+    }
+    window.addEventListener("pagehide", abandon);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") abandon();
     });
   }
 

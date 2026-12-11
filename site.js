@@ -151,7 +151,14 @@
   // It replaced a free-walkthrough invite that was shown 213 times in
   // Sept-Oct 2026 and texted 0. A text that arrives already written, with a
   // question we can answer in one reply, is the whole point.
+  //
+  // OFF since Dec 11 2026. Oct 10-Dec 9 it was shown in 278 sessions, its
+  // close button was the most-clicked element on the whole site, and it had
+  // produced 0 texts since Nov 4. The inline price box (below) now sits on
+  // the homepage and every rental page instead. Flip POPUP_ON to bring it back.
+  var POPUP_ON = false;
   (function () {
+    if (!POPUP_ON) return;
     var KEY = "hc_cp_seen";
     var DELAY_MS = 12000;
     var REMEMBER_DAYS = 30;
@@ -531,6 +538,7 @@
           });
           update();
           if (!picked) { picked = true; emit("hc:qp-pick"); }
+          if (on) revealSend();
         });
         chips.appendChild(b);
       });
@@ -547,6 +555,19 @@
       text.setAttribute("data-filled", filled());
     }
     update();
+
+    // On a phone the send button sits a full screen below the first chips.
+    // Dec 2026 replays: people picked all three, then never found it. Once
+    // beds, baths and city are all picked, bring it into view.
+    function revealSend() {
+      if (!CAN_TEXT || !(v.beds && v.baths && v.city)) return;
+      var r = text.getBoundingClientRect();
+      var bar = document.querySelector(".mobile-sticky");
+      var bottom = window.innerHeight - (bar ? bar.offsetHeight + 24 : 0);
+      if (r.top >= 70 && r.bottom <= bottom) return;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      text.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+    }
 
     function input(type, name, placeholder, auto) {
       var i = el("input", "ph-no-capture");
